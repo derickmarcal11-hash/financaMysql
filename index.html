@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Financeiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Menu */
+        .menu {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .menu button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-right: 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .menu button:hover {
+            background-color: #777;
+        }
+
+        .menu span {
+            color: white;
+            margin-left: 20px;
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card .valor {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .card .positivo {
+            color: green;
+        }
+
+        .card .negativo {
+            color: red;
+        }
+
+        /* Formulários */
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        button.excluir {
+            background-color: #f44336;
+        }
+
+        button.excluir:hover {
+            background-color: #da190b;
+        }
+
+        /* Tabela */
+        .tabela-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        /* Mensagens */
+        .mensagem {
+            padding: 10px;
+            border-radius: 3px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .sucesso {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .erro {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Login e Cadastro */
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .auth-container h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .auth-container button {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .auth-container .link {
+            text-align: center;
+            color: #4CAF50;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Área de Login/Cadastro -->
+        <div id="auth-area">
+            <!-- Login -->
+            <div id="login-container" class="auth-container">
+                <h2>Login</h2>
+                <div id="login-mensagem" class="mensagem"></div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="login-email" placeholder="Digite seu email">
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="login-senha" placeholder="Digite sua senha">
+                </div>
+                <button onclick="fazerLogin()">Entrar</button>
+                <p class="link" onclick="mostrarCadastro()">Não tem conta? Cadastre-se</p>
+            </div>
+
+            <!-- Cadastro -->
+            <div id="cadastro-container" class="auth-container hidden">
+                <h2>Cadastro</h2>
+                <div id="cadastro-mensagem" class="mensagem"></div>
+                <div class="form-group">
+                    <label>Nome:</label>
+                    <input type="text" id="cadastro-nome" placeholder="Digite seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="cadastro-email" placeholder="Digite seu email">
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="cadastro-senha" placeholder="Digite sua senha">
+                </div>
+                <button onclick="fazerCadastro()">Cadastrar</button>
+                <p class="link" onclick="mostrarLogin()">Já tem conta? Faça login</p>
+            </div>
+        </div>
+
+        <!-- Área do Dashboard (inicialmente escondida) -->
+        <div id="dashboard-area" class="hidden">
+            <!-- Menu -->
+            <div class="menu">
+                <button onclick="mostrarDashboard()">Dashboard</button>
+                <button onclick="mostrarFormConta()">Nova Conta</button>
+                <button onclick="mostrarListaContas()">Listar Contas</button>
+                <span id="usuario-nome"></span>
+                <button onclick="logout()" style="float: right;">Sair</button>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboard-view">
+                <div class="cards-container">
+                    <div class="card">
+                        <h3>Saldo Total</h3>
+                        <div class="valor" id="saldo-total">R$ 0,00</div>
+                    </div>
+                    <div class="card">
+                        <h3>Total a Receber</h3>
+                        <div class="valor positivo" id="total-receber">R$ 0,00</div>
+                    </div>
+                    <div class="card">
+                        <h3>Total a Pagar</h3>
+                        <div class="valor negativo" id="total-pagar">R$ 0,00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário de Contas -->
+            <div id="form-conta-view" class="form-container hidden">
+                <h2>Nova Conta</h2>
+                <div id="conta-mensagem" class="mensagem"></div>
+                <div class="form-group">
+                    <label>Descrição:</label>
+                    <input type="text" id="conta-descricao" placeholder="Digite a descrição">
+                </div>
+                <div class="form-group">
+                    <label>Valor:</label>
+                    <input type="number" id="conta-valor" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Tipo:</label>
+                    <select id="conta-tipo">
+                        <option value="receber">A Receber</option>
+                        <option value="pagar">A Pagar</option>
+                    </select>
+                </div>
+                <button onclick="salvarConta()">Salvar</button>
+                <button onclick="mostrarDashboard()" style="margin-left: 10px;">Cancelar</button>
+            </div>
+
+            <!-- Lista de Contas -->
+            <div id="lista-contas-view" class="tabela-container hidden">
+                <h2>Lista de Contas</h2>
+                <table id="tabela-contas">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Tipo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // URL base da API
+        const API_URL = 'http://localhost:3000';
+        let usuarioAtual = null;
+
+        // Funções de navegação
+        function mostrarCadastro() {
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('cadastro-container').classList.remove('hidden');
+        }
+
+        function mostrarLogin() {
+            document.getElementById('cadastro-container').classList.add('hidden');
+            document.getElementById('login-container').classList.remove('hidden');
+        }
+
+        function mostrarDashboard() {
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            document.getElementById('form-conta-view').classList.add('hidden');
+            document.getElementById('lista-contas-view').classList.add('hidden');
+            carregarDashboard();
+        }
+
+        function mostrarFormConta() {
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('form-conta-view').classList.remove('hidden');
+            document.getElementById('lista-contas-view').classList.add('hidden');
+            limparFormConta();
+        }
+
+        function mostrarListaContas() {
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('form-conta-view').classList.add('hidden');
+            document.getElementById('lista-contas-view').classList.remove('hidden');
+            carregarContas();
+        }
+
+        // Funções de autenticação
+        async function fazerLogin() {
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    usuarioAtual = data.usuario;
+                    document.getElementById('auth-area').classList.add('hidden');
+                    document.getElementById('dashboard-area').classList.remove('hidden');
+                    document.getElementById('usuario-nome').textContent = `Bem-vindo, ${data.usuario.nome}`;
+                    mostrarDashboard();
+                } else {
+                    mostrarMensagem('login-mensagem', data.erro, 'erro');
+                }
+            } catch (error) {
+                mostrarMensagem('login-mensagem', 'Erro ao conectar com servidor', 'erro');
+            }
+        }
+
+        async function fazerCadastro() {
+            const nome = document.getElementById('cadastro-nome').value;
+            const email = document.getElementById('cadastro-email').value;
+            const senha = document.getElementById('cadastro-senha').value;
+
+            if (!nome || !email || !senha) {
+                mostrarMensagem('cadastro-mensagem', 'Preencha todos os campos', 'erro');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/usuario`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    mostrarMensagem('cadastro-mensagem', 'Cadastro realizado com sucesso! Faça login.', 'sucesso');
+                    setTimeout(() => {
+                        mostrarLogin();
+                    }, 2000);
+                } else {
+                    mostrarMensagem('cadastro-mensagem', data.erro, 'erro');
+                }
+            } catch (error) {
+                mostrarMensagem('cadastro-mensagem', 'Erro ao conectar com servidor', 'erro');
+            }
+        }
+
+        function logout() {
+            usuarioAtual = null;
+            document.getElementById('auth-area').classList.remove('hidden');
+            document.getElementById('dashboard-area').classList.add('hidden');
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-senha').value = '';
+        }
+
+        // Funções de contas
+        async function salvarConta() {
+            const descricao = document.getElementById('conta-descricao').value;
+            const valor = document.getElementById('conta-valor').value;
+            const tipo = document.getElementById('conta-tipo').value;
+
+            if (!descricao || !valor) {
+                mostrarMensagem('conta-mensagem', 'Preencha todos os campos', 'erro');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/contas`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        descricao,
+                        valor: parseFloat(valor),
+                        tipo,
+                        usuario_id: usuarioAtual.id
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    mostrarMensagem('conta-mensagem', 'Conta cadastrada com sucesso!', 'sucesso');
+                    limparFormConta();
+                    setTimeout(() => {
+                        mostrarDashboard();
+                    }, 1500);
+                }
+            } catch (error) {
+                mostrarMensagem('conta-mensagem', 'Erro ao cadastrar conta', 'erro');
+            }
+        }
+
+        async function carregarContas() {
+            try {
+                const response = await fetch(`${API_URL}/contas/${usuarioAtual.id}`);
+                const contas = await response.json();
+
+                const tbody = document.querySelector('#tabela-contas tbody');
+                tbody.innerHTML = '';
+
+                contas.forEach(conta => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${conta.descricao}</td>
+                        <td>R$ ${parseFloat(conta.valor).toFixed(2)}</td>
+                        <td>${conta.tipo === 'receber' ? 'A Receber' : 'A Pagar'}</td>
+                        <td>
+                            <button class="excluir" onclick="excluirConta(${conta.id})">Excluir</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                alert('Erro ao carregar contas');
+            }
+        }
+
+        async function excluirConta(id) {
+            if (!confirm('Tem certeza que deseja excluir esta conta?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/contas/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso) {
+                    carregarContas();
+                    carregarDashboard();
+                }
+            } catch (error) {
+                alert('Erro ao excluir conta');
+            }
+        }
+
+        async function carregarDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/contas/${usuarioAtual.id}`);
+                const contas = await response.json();
+
+                let totalReceber = 0;
+                let totalPagar = 0;
+
+                contas.forEach(conta => {
+                    const valor = parseFloat(conta.valor);
+                    if (conta.tipo === 'receber') {
+                        totalReceber += valor;
+                    } else {
+                        totalPagar += valor;
+                    }
+                });
+
+                const saldoTotal = totalReceber - totalPagar;
+
+                document.getElementById('total-receber').textContent = `R$ ${totalReceber.toFixed(2)}`;
+                document.getElementById('total-pagar').textContent = `R$ ${totalPagar.toFixed(2)}`;
+                document.getElementById('saldo-total').textContent = `R$ ${saldoTotal.toFixed(2)}`;
+            } catch (error) {
+                console.error('Erro ao carregar dashboard:', error);
+            }
+        }
+
+        // Funções auxiliares
+        function mostrarMensagem(elementId, texto, tipo) {
+            const elemento = document.getElementById(elementId);
+            elemento.textContent = texto;
+            elemento.className = `mensagem ${tipo}`;
+            elemento.style.display = 'block';
+
+            setTimeout(() => {
+                elemento.style.display = 'none';
+            }, 3000);
+        }
+
+        function limparFormConta() {
+            document.getElementById('conta-descricao').value = '';
+            document.getElementById('conta-valor').value = '';
+            document.getElementById('conta-tipo').value = 'receber';
+        }
+    </script>
+</body>
+</html>
